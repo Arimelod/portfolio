@@ -15,7 +15,7 @@ spec.loader.exec_module(veille)
 
 def summary():
     return {'relevant': True, 'title': 'Une supervision assistée', 'summary': 'Le document présente une méthode de diagnostic.',
-            'key_points': ['Une proposition à tester.'], 'sisr': 'Comparer les alertes dans un lab.',
+            'metrics': [], 'key_points': ['Une proposition à tester.'], 'sisr': 'Comparer les alertes dans un lab.',
             'limits': 'Présentation éditeur.', 'topic': 'supervision',
             'why_important': 'Une évolution du diagnostic à évaluer.', 'admin_use': 'Tester les alertes dans un lab.',
             'engineer_use': 'Comparer les architectures selon leur résilience.'}
@@ -103,6 +103,7 @@ class VeilleTests(unittest.TestCase):
         candidates = [{'id': str(i), 'url': f'https://blogs.cisco.com/networking/test-{i}/', 'source_title': 'AI network',
                        'source': 'Cisco Networking', 'published_at': veille.now_iso()} for i in range(8)]
         fetch = lambda url: 'User-agent: *\nAllow: /' if url.endswith('robots.txt') else '<article>' + 'AI network test ' * 100 + '</article>'
+        self.enterContext(patch.object(veille, 'FEEDS', [(veille.FEED, 'Cisco Networking')]))
         self.enterContext(patch.object(veille, 'DATA', file))
         self.enterContext(patch.object(veille, 'fetch_source', side_effect=fetch))
         self.enterContext(patch.object(veille, 'parse_feed', return_value=candidates))
@@ -136,6 +137,17 @@ class VeilleTests(unittest.TestCase):
         self.assertEqual(state['budget']['calls'], 5)
         self.assertEqual(len([a for a in state['articles'] if a['id'] == '0']), 1)
         self.assertTrue(all(a['summary_version'] == 2 for a in state['articles']))
+
+    def test_metrics_require_literal_source_evidence(self):
+        good = {'value': 20, 'unit': '%', 'label': 'Test encadré', 'evidence': 'The trial reduced time by 20%.'}
+        self.assertEqual(veille.verified_metrics([good], good['evidence']), [good])
+        self.assertEqual(veille.verified_metrics([{**good, 'value': 99}], good['evidence']), [])
+        self.assertEqual(veille.verified_metrics([good], 'No measurements here.'), [])
+
+    def test_new_hosts_and_fake_subdomain(self):
+        self.assertEqual(veille.safe_source_url('https://www.microsoft.com/en-us/security/blog/feed/'), 'https://www.microsoft.com/en-us/security/blog/feed/')
+        self.assertEqual(veille.safe_source_url('https://blog.cloudflare.com/rss/'), 'https://blog.cloudflare.com/rss/')
+        with self.assertRaises(ValueError): veille.safe_source_url('https://www.microsoft.com.evil.test/en-us/security/blog/')
 
     def test_monthly_cap(self):
         file, api = self.run_fixture(calls=59)

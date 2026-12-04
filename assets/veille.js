@@ -5,7 +5,8 @@
     if (!a || typeof a !== 'object') return false;
     try {
       const url = new URL(a.url);
-      if (url.protocol !== 'https:' || url.hostname !== 'blogs.cisco.com' || url.username || url.password || url.port || !url.pathname.startsWith('/networking/')) return false;
+      const paths = {'blogs.cisco.com': '/networking/', 'www.microsoft.com': '/en-us/security/blog/', 'blog.cloudflare.com': '/'};
+      if (url.protocol !== 'https:' || !Object.hasOwn(paths, url.hostname) || url.username || url.password || url.port || !url.pathname.startsWith(paths[url.hostname])) return false;
     } catch (_) { return false; }
     for (const [key, limit] of Object.entries({id: 40, title: 200, summary: 1200, sisr: 650, limits: 650, source: 100, source_title: 250, model: 100})) {
       if (typeof a[key] !== 'string' || !a[key].trim() || a[key].length > limit) return false;
@@ -55,6 +56,14 @@
     if (article.admin_use || article.engineer_use) reader.append(el('p', 'Pistes d’apprentissage proposées par l’IA : à expérimenter et à valider en laboratoire.', 'muted-v2'));
     reader.append( el('h4', 'Une piste pour le SISR'), el('p', article.sisr),
       el('h4', 'Limites et recul critique'), el('p', article.limits));
+    if (Array.isArray(article.metrics) && article.metrics.length) {
+      reader.append(el('h4', 'Chiffres repérés dans la source'));
+      article.metrics.slice(0, 2).forEach(m => {
+        if (typeof m.value !== 'number' || !Number.isFinite(m.value) || typeof m.label !== 'string' || typeof m.evidence !== 'string' || typeof m.unit !== 'string') return;
+        reader.append(el('p', m.value.toLocaleString('fr-FR') + ' ' + m.unit + ' — ' + m.label, 'watch-role'), el('p', 'Extrait source : « ' + m.evidence + ' »', 'muted-v2'));
+      });
+      reader.append(el('p', 'Extraction IA avec vérification de l’extrait. Comparateur et méthode restent à contrôler dans l’article original.', 'muted-v2'));
+    }
     const link = el('a', 'Lire l’article original ↗', 'text-link-v2');
     link.href = article.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
     reader.append(link, el('p', 'Titre original : ' + article.source_title, 'muted-v2'),
@@ -103,6 +112,7 @@
       const data = JSON.parse(raw);
       if (data.version !== 1 || !Array.isArray(data.articles) || data.articles.length > 30 || !data.articles.every(validArticle)) throw new Error('format');
       articles = data.articles;
+      document.dispatchEvent(new CustomEvent('veille-loaded', {detail: data}));
       loaded = true;
       render();
       const checked = data.checked_at && Number.isFinite(Date.parse(data.checked_at)) ? ' · Dernière recherche : ' + date(data.checked_at) : '';
@@ -126,4 +136,5 @@
   const lazyLoad = () => { if (location.hash === '#p-veille' && !loaded) load(); };
   window.addEventListener('hashchange', lazyLoad);
   lazyLoad();
+  setInterval(() => { if (document.visibilityState === 'visible' && location.hash === '#p-veille') load(); }, 300000);
 })();
