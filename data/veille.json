@@ -1,17 +1,79 @@
 {
   "version": 1,
   "status": "ready",
-  "generated_at": "2026-11-13T10:31:25.191132+00:00",
-  "checked_at": "2026-11-13T10:31:25.191120+00:00",
+  "generated_at": "2026-12-04T11:12:33.123999+00:00",
+  "checked_at": "2026-12-04T11:12:33.123973+00:00",
   "budget": {
-    "month": "2026-11",
-    "calls": 4
+    "month": "2026-12",
+    "calls": 3
   },
   "processed_ids": [
     "00c0d50ee486abcb00dc",
-    "69e02bce673167be0d5c"
+    "3b737076aa85219aa26e",
+    "69e02bce673167be0d5c",
+    "6e34c53e954ceae55f78",
+    "edd247100ee5207c73a1"
   ],
   "articles": [
+    {
+      "id": "6e34c53e954ceae55f78",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+      "source_title": "Threat actors use AI-assisted framework to target Linux systems",
+      "source": "Microsoft Security",
+      "published_at": "2026-12-01T22:34:57+00:00",
+      "title": "Activité offensive assistée par IA ciblant des environnements Linux",
+      "summary": "Un rapport analyse des intrusions sur des systèmes Linux attribuées à l'utilisation d'outils offensifs intégrant des capacités d'intelligence artificielle. Les observations montrent une rapidité d'exécution et une adaptation itérative, telles que la compromission de bases de données, l'exfiltration de données d'abonnés et le contournement de restrictions réseau. Les attaquants ont combiné l'utilisation de shells PHP et de relais internes pour automatiser la progression des attaques, bien que le degré exact d'autonomie des agents IA reste difficile à établir précisément par les analystes.",
+      "key_points": [
+        "Utilisation observée d'un framework offensif potentiellement assisté par IA lors d'intrusions sur des serveurs Linux.",
+        "Rapidité des actions menées, incluant l'accès aux bases de données et l'exfiltration de données en quelques minutes.",
+        "Adaptation dynamique des charges utiles et configuration rapide de relais réseau suite à des échecs de connexion."
+      ],
+      "sisr": "Analyser les artefacts d'intrusion et les journaux d'événements pour identifier des comportements d'attaque automatisés ou itératifs sur des serveurs Linux.",
+      "limits": "Il s'agit d'un rapport de menace éditeur non validé de manière indépendante, et l'attribution exacte de l'autonomie de l'IA reste complexe.",
+      "metrics": [],
+      "why_important": "Ces attaques illustrent l'utilisation potentielle d'outils d'orchestration autonomes capables d'accélérer les phases de découverte et de rebond. Cela oblige les équipes de sécurité à réagir plus rapidement face à des scénarios d'attaque hautement itératifs.",
+      "admin_use": "Compétence : Mettre en place des règles de détection comportementale sur les processus Linux. Action de lab : Configurer une supervision des shells web et analyser les journaux d'accès pour identifier des requêtes suspectes en cascade.",
+      "engineer_use": "Décision : Intégrer une segmentation stricte et un contrôle renforcé des flux inter-serveurs pour limiter l'impact d'un rebond latéral rapide. Critère de validation : Blocage effectif des communications latérales non autorisées entre serveurs pairs.",
+      "topic": "risques",
+      "generated_at": "2026-12-04T11:12:26.028744+00:00",
+      "model": "gemini-3.5-flash-lite",
+      "truncated": true,
+      "reviewed": false,
+      "summary_version": 2
+    },
+    {
+      "id": "edd247100ee5207c73a1",
+      "url": "https://blogs.cisco.com/networking/secure-innovation-in-financial-services-building-lasting-trust-in-the-ai-era/",
+      "source_title": "Secure innovation in financial services: Building lasting trust in the AI era",
+      "source": "Cisco Networking",
+      "published_at": "2026-11-30T17:00:07+00:00",
+      "title": "Sécurisation des agents IA et des réseaux financiers",
+      "summary": "Cet article examine le rôle du réseau et de la sécurité pour encadrer l'utilisation croissante des agents IA dans les services financiers. L'éditeur Cisco détaille comment la télémétrie réseau, la gestion des identités non humaines, la segmentation et l'observabilité du cloud permettent de superviser les flux d'agents, d'appliquer des politiques de zero trust et de protéger l'infrastructure sous-jacente face aux risques opérationnels et de conformité.",
+      "key_points": [
+        "La télémétrie réseau et l'analyse du trafic aident à superviser les actions des agents IA et à détecter les anomalies.",
+        "La gestion des identités non humaines et le zero trust permettent de limiter l'accès des agents aux ressources critiques.",
+        "La protection de l'infrastructure intègre le chiffrement post-quantique et des mesures d'intégrité matérielle et logicielle."
+      ],
+      "sisr": "Exploiter la télémétrie réseau, la gestion des identités et la segmentation dynamique pour auditer et contrôler les flux générés par des applications autonomes ou des agents IA au sein des infrastructures d'entreprise.",
+      "limits": "Discours éditeur mettant en avant l'écosystème Cisco, absence de validation indépendante des performances réelles des solutions.",
+      "metrics": [
+        {
+          "value": 67,
+          "unit": "%",
+          "label": "companies in the sector quantifying an AI benefit over the past 12 months",
+          "evidence": "Financial services is taking the lead in AI adoption, with 67% of companies in the sector quantifying an AI benefit over the past 12 months, according to Morgan Stanley Research"
+        }
+      ],
+      "why_important": "L'intégration croissante d'agents IA autonomes connectés aux SI exige de repenser la sécurité des réseaux pour éviter les déplacements latéraux en cas de compromission. L'enjeu opérationnel est de garantir la gouvernance et la traçabilité de ces interactions sans ralentir les métiers.",
+      "admin_use": "Développer la compétence de configuration des listes de contrôle d'accès et de supervision des flux. En lab, simuler le trafic d'un agent tiers et configurer des règles d'isolation par VLAN ou segmentation pour restreindre l'accès à une base de données sensible.",
+      "engineer_use": "Étudier l'architecture zero trust pour l'intégration d'identités non humaines (IA/API) face au risque de compromission latérale, avec pour critère de validation l'application stricte du principe du moindre privilège sur les flux inter-segments.",
+      "topic": "risques",
+      "generated_at": "2026-12-04T11:12:18.570572+00:00",
+      "model": "gemini-3.5-flash-lite",
+      "truncated": false,
+      "reviewed": false,
+      "summary_version": 2
+    },
     {
       "id": "00c0d50ee486abcb00dc",
       "url": "https://blogs.cisco.com/networking/agentic-ai-demands-a-stronger-more-assured-network-foundation/",
@@ -61,6 +123,23 @@
       "truncated": false,
       "reviewed": false,
       "summary_version": 2
+    }
+  ],
+  "feeds": [
+    {
+      "source": "Cisco Networking",
+      "status": "ok",
+      "candidates": 3
+    },
+    {
+      "source": "Microsoft Security",
+      "status": "ok",
+      "candidates": 4
+    },
+    {
+      "source": "Cloudflare Blog",
+      "status": "ok",
+      "candidates": 3
     }
   ]
 }
