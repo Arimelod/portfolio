@@ -38,7 +38,7 @@
   }
   function placeholder(message) {
     reader.replaceChildren(el('span', 'SYNTHÈSE / IA & RÉSEAUX', 'kicker-v2'), el('h3', message),
-      el('p', 'Les fiches expliquent l’essentiel, son importance et les compétences utiles à un futur administrateur ou ingénieur réseau.'));
+      el('p', 'Les fiches présentent l’essentiel, les limites et les applications pour l’administration systèmes et réseaux.'));
   }
   function openArticle(article, focus = false) {
     selected = article.id;
@@ -51,10 +51,8 @@
     article.key_points.forEach(point => points.append(el('li', point)));
     reader.append(el('h4', 'À retenir'), points);
     if (article.why_important) reader.append(el('h4', 'Pourquoi cette information compte'), el('p', article.why_important));
-    if (article.admin_use) reader.append(el('h4', 'Pour un futur administrateur'), el('p', article.admin_use, 'watch-role'));
-    if (article.engineer_use) reader.append(el('h4', 'Pour un futur ingénieur réseau'), el('p', article.engineer_use, 'watch-role'));
-    if (article.admin_use || article.engineer_use) reader.append(el('p', 'Pistes d’apprentissage proposées par l’IA : à expérimenter et à valider en laboratoire.', 'muted-v2'));
-    reader.append( el('h4', 'Une piste pour le SISR'), el('p', article.sisr),
+    if (article.admin_use) reader.append(el('h4', 'Intérêt pour l’administration systèmes et réseaux'), el('p', article.admin_use, 'watch-role'));
+    reader.append( el('h4', 'Application possible'), el('p', article.sisr),
       el('h4', 'Limites et recul critique'), el('p', article.limits));
     if (Array.isArray(article.metrics) && article.metrics.length) {
       reader.append(el('h4', 'Chiffres repérés dans la source'));
@@ -133,8 +131,8 @@
     root.querySelectorAll('[data-watch-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
     render();
   }));
-  const lazyLoad = () => { if (location.hash === '#p-veille' && !loaded) load(); };
+  const lazyLoad = () => { if (!document.getElementById('p-veille').hidden && !loaded) load(); };
   window.addEventListener('hashchange', lazyLoad);
   lazyLoad();
-  setInterval(() => { if (document.visibilityState === 'visible' && location.hash === '#p-veille') load(); }, 300000);
+  setInterval(() => { if (document.visibilityState === 'visible' && !document.getElementById('p-veille').hidden) load(); }, 300000);
 })();
