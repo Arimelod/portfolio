@@ -60,8 +60,8 @@
         {
           "value": 67,
           "unit": "%",
-          "label": "companies in the sector quantifying an AI benefit over the past 12 months",
-          "evidence": "Financial services is taking the lead in AI adoption, with 67% of companies in the sector quantifying an AI benefit over the past 12 months, according to Morgan Stanley Research"
+          "label": "Entreprises du secteur financier ayant chiffré un bénéfice lié à l’IA sur les 12 derniers mois (Morgan Stanley Research, cité par Cisco). Ce pourcentage ne mesure pas un gain de performance.",
+          "evidence": "with 67% of companies in the sector quantifying an AI benefit over the past 12 months"
         }
       ],
       "why_important": "L'intégration croissante d'agents IA autonomes connectés aux SI exige de repenser la sécurité des réseaux pour éviter les déplacements latéraux en cas de compromission. L'enjeu opérationnel est de garantir la gouvernance et la traçabilité de ces interactions sans ralentir les métiers.",
