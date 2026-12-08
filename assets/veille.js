@@ -133,6 +133,7 @@
   }));
   const lazyLoad = () => { if (!document.getElementById('p-veille').hidden && !loaded) load(); };
   window.addEventListener('hashchange', lazyLoad);
+  document.addEventListener('jojo:chapter', lazyLoad);
   lazyLoad();
   setInterval(() => { if (document.visibilityState === 'visible' && !document.getElementById('p-veille').hidden) load(); }, 300000);
 })();
