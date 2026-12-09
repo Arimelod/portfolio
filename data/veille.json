@@ -1,20 +1,75 @@
 {
   "version": 1,
   "status": "ready",
-  "generated_at": "2026-12-04T11:12:33.123999+00:00",
-  "checked_at": "2026-12-04T11:12:33.123973+00:00",
+  "generated_at": "2026-12-09T20:52:58.675193+00:00",
+  "checked_at": "2026-12-09T20:52:58.675152+00:00",
   "budget": {
     "month": "2026-12",
-    "calls": 3
+    "calls": 6
   },
   "processed_ids": [
     "00c0d50ee486abcb00dc",
     "3b737076aa85219aa26e",
     "69e02bce673167be0d5c",
     "6e34c53e954ceae55f78",
+    "7715f4c3a35e4345dc52",
+    "cc4ac10108b54cd524ba",
+    "dd3d6057811a8775f1ca",
     "edd247100ee5207c73a1"
   ],
   "articles": [
+    {
+      "id": "7715f4c3a35e4345dc52",
+      "url": "https://blogs.cisco.com/networking/drive-netops-efficiency-with-the-cisco-agentic-workflows-ecosystem/",
+      "source_title": "Drive NetOps efficiency with the Cisco Agentic Workflows ecosystem",
+      "source": "Cisco Networking",
+      "published_at": "2026-12-08T23:29:03+00:00",
+      "title": "Cisco Agentic Workflows",
+      "summary": "Cisco introduit un écosystème de workflows agentiques intégrés à Cisco Cloud Control et au tableau de bord Meraki. L'outil vise à automatiser les opérations réseau grâce à l'intelligence artificielle, en combinant des assistants conversationnels et des workflows préconstruits par des partenaires. Les équipes informatiques peuvent ainsi exécuter des tâches, provisionner des ressources et superviser l'infrastructure tout en maintenant un contrôle humain et des mécanismes de validation avant application.",
+      "key_points": [
+        "Intégration de workflows agentiques dans Cisco Cloud Control et Meraki",
+        "Utilisation d'assistants IA pour recommander et déclencher des actions",
+        "Connexion avec des outils tiers via des adaptateurs et des partenaires"
+      ],
+      "sisr": "Implémentation d'une solution d'automatisation et de supervision réseau basée sur des agents intelligents.",
+      "limits": "Discours éditeur, absence de validation indépendante des performances réelles sur le terrain.",
+      "metrics": [],
+      "why_important": "L'intégration d'assistants conversationnels pour déclencher des automatisations réseau modifie la gestion des infrastructures. Son enjeu opérationnel réside dans l'accélération du provisionnement tout en conservant un contrôle de validation humain.",
+      "admin_use": "Compétence : configurer et superviser des workflows d'automatisation réseau. Action de lab : tester le déclenchement de scripts de configuration via des webhooks et analyser les journaux d'exécution.",
+      "engineer_use": "Décision d'architecture : évaluer l'intégration d'un outil d'automatisation piloté par IA avec les sources de vérité existantes. Critère de validation : capacité à réverser automatiquement une modification en cas d'erreur de configuration.",
+      "topic": "automatisation",
+      "generated_at": "2026-12-09T20:52:58.675134+00:00",
+      "model": "gemini-3.5-flash-lite",
+      "truncated": false,
+      "reviewed": false,
+      "summary_version": 2
+    },
+    {
+      "id": "cc4ac10108b54cd524ba",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+      "source_title": "ClickFix campaign targets crypto users with AI coding agent",
+      "source": "Microsoft Security",
+      "published_at": "2026-12-08T19:31:32+00:00",
+      "title": "Campagne ClickFix détournant un agent IA de codage",
+      "summary": "Une campagne malveillante nommée ClickFix cible des utilisateurs en leur faisant exécuter une commande PowerShell via un faux reCAPTCHA. Cette manipulation installe une extension de navigateur malveillante ainsi qu'un agent IA de codage légitime détourné, nommé OpenCode. L'infrastructure utilise des tâches planifiées pour assurer la persistance, collecter des données sensibles et exécuter des instructions pilotées à distance sur le poste compromis.",
+      "key_points": [
+        "Utilisation d'un faux reCAPTCHA pour inciter l'utilisateur à exécuter une commande PowerShell.",
+        "Installation d'une fausse extension de navigateur collectant cookies et captures d'écran.",
+        "Détournement d'un agent IA local pour exécuter des tâches dynamiques et exfiltrer des données."
+      ],
+      "sisr": "Analyser les mécanismes de persistance et la détection des scripts PowerShell malveillants combinés à des outils d'IA détournés sur les postes clients.",
+      "limits": "Le texte présente une analyse technique détaillée issue d'un éditeur de sécurité, sans évaluation critique indépendante des impacts réels à grande échelle.",
+      "metrics": [],
+      "why_important": "Cette attaque illustre le détournement d'agents IA légitimes par des attaquants pour automatiser l'exfiltration de données sur les postes. Cela oblige les administrateurs à surveiller de près les outils de développement et d'automatisation exécutés localement.",
+      "admin_use": "Compétence : Auditer les processus locaux et les tâches planifiées Windows. Action de lab : Créer une règle de supervision pour détecter l'exécution suspecte de scripts d'automatisation non répertoriés.",
+      "engineer_use": "Décision : Restreindre l'exécution d'outils de type agent IA sur les postes utilisateurs sans validation stricte. Critère : Absence de persistance anormale et blocage des connexions vers des serveurs C2 non approuvés.",
+      "topic": "risques",
+      "generated_at": "2026-12-09T20:52:54.992982+00:00",
+      "model": "gemini-3.5-flash-lite",
+      "truncated": true,
+      "reviewed": false,
+      "summary_version": 2
+    },
     {
       "id": "6e34c53e954ceae55f78",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
@@ -139,7 +194,7 @@
     {
       "source": "Cloudflare Blog",
       "status": "ok",
-      "candidates": 3
+      "candidates": 2
     }
   ]
 }
