@@ -1,14 +1,15 @@
 {
   "version": 1,
   "status": "ready",
-  "generated_at": "2026-12-09T20:52:58.675193+00:00",
-  "checked_at": "2026-12-09T20:52:58.675152+00:00",
+  "generated_at": "2026-12-11T23:25:20.904112+00:00",
+  "checked_at": "2026-12-11T23:25:20.904098+00:00",
   "budget": {
     "month": "2026-12",
-    "calls": 6
+    "calls": 7
   },
   "processed_ids": [
     "00c0d50ee486abcb00dc",
+    "318243fd3323f274fb5f",
     "3b737076aa85219aa26e",
     "69e02bce673167be0d5c",
     "6e34c53e954ceae55f78",
@@ -18,6 +19,32 @@
     "edd247100ee5207c73a1"
   ],
   "articles": [
+    {
+      "id": "318243fd3323f274fb5f",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+      "source_title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
+      "source": "Microsoft Security",
+      "published_at": "2026-11-25T18:09:06+00:00",
+      "title": "Cadriciel d'attaque autonome ARTEX",
+      "summary": "L'article analyse ARTEX, un cadre de test d'intrusion alimenté par l'IA et exploité par des acteurs malveillants pour automatiser la reconnaissance, les attaques sur les identifiants et l'exploitation d'applications web. Ce système utilise des agents LLM coordonnés pour enchaîner les étapes d'attaque à une vitesse fulgurante, compliquant la détection par signatures statiques. Les défenseurs doivent privilégier l'analyse comportementale et le renforcement des expositions pour contrer ces menaces.",
+      "key_points": [
+        "Utilisation d'agents LLM coordonnés pour automatiser la chaîne d'attaque.",
+        "Détection difficile par signatures statiques nécessitant une approche comportementale.",
+        "Intégration d'outils de pentest classiques au sein d'un processus piloté par l'IA."
+      ],
+      "sisr": "Analyser les flux réseau pour identifier les comportements d'agents autonomes générant un volume élevé de requêtes rapides.",
+      "limits": "Discours éditeur basé sur des observations de menaces, absence de validation indépendante des performances réelles des agents.",
+      "metrics": [],
+      "why_important": "Les attaques automatisées par IA accélèrent considérablement la phase de compromission des réseaux. Les administrateurs doivent donc adapter leurs méthodes de détection en passant de simples signatures à une analyse comportementale globale.",
+      "admin_use": "Apprendre à configurer des règles de détection comportementale sur le réseau pour repérer les rafales de requêtes automatisées. En lab, simuler des scans rapides avec des scripts pour tester la réactivité des sondes de supervision.",
+      "engineer_use": "Évaluer le compromis entre l'automatisation des tests de sécurité défensifs et le risque de contournement des contrôles d'accès par des frameworks offensifs. Valider l'architecture par la mise en place de politiques d'isolation des réseaux et de cloisonnement strict.",
+      "topic": "risques",
+      "generated_at": "2026-12-11T23:25:20.904081+00:00",
+      "model": "gemini-3.5-flash-lite",
+      "truncated": true,
+      "reviewed": false,
+      "summary_version": 2
+    },
     {
       "id": "7715f4c3a35e4345dc52",
       "url": "https://blogs.cisco.com/networking/drive-netops-efficiency-with-the-cisco-agentic-workflows-ecosystem/",
@@ -189,12 +216,12 @@
     {
       "source": "Microsoft Security",
       "status": "ok",
-      "candidates": 4
+      "candidates": 3
     },
     {
       "source": "Cloudflare Blog",
       "status": "ok",
-      "candidates": 2
+      "candidates": 1
     }
   ]
 }
